@@ -8,13 +8,6 @@ export interface Instruction {
     distance: number
 }
 
-class InvalidDialPosition extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'InvalidDialPosition';
-  }
-}
-
 function applyInstruction(state: State, instruction: Instruction) {
     var currentPosition = state.position
     var currentTimesAtZero = state.timesAtZero
