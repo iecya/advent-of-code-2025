@@ -4,7 +4,14 @@ interface State {
 }
 
 export interface Instruction {
-    direction: "L" | "R"
+    direction: "L" | "R",
+}
+
+class InvalidDialPosition extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'InvalidDialPosition';
+  }
 }
 
 function applyInstruction(state: State, instruction: Instruction) {
@@ -18,6 +25,9 @@ function applyInstruction(state: State, instruction: Instruction) {
         case "R": currentPosition++;
         break;
     }
+
+    if (currentPosition < 0) currentPosition += 100
+    if (currentPosition > 99) currentPosition -= 100
 
     if (currentPosition === 0) currentTimesAtZero++
 
