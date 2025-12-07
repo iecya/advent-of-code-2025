@@ -4,12 +4,12 @@
 package org.example
 
 class App {
-    val greeting: String
+    val retrievePassword: Int
         get() {
-            return "Hello World!"
+            return 0
         }
 }
 
 fun main() {
-    println(App().greeting)
+    println(App().retrievePassword)
 }
