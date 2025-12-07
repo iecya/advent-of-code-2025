@@ -8,11 +8,22 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertEquals
 
 class AppTest {
-    private val instructions = listOf<String>("L51", "R1")
+    private val instructions = listOf<String>(
+        "L68",
+        "L30",
+        "R48",
+        "L5",
+        "R60",
+        "L55",
+        "L1",
+        "L99",
+        "R14",
+        "L8"
+    )
 
     @Test
     fun dialPassword() {
         val classUnderTest = App()
-        assertEquals(1, classUnderTest.retrievePassword(instructions), "Password should be 1")
+        assertEquals(3, classUnderTest.retrievePassword(instructions), "Password should be 1")
     }
 }
