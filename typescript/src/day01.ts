@@ -1,12 +1,4 @@
-interface State {
-    timesAtZero: number,
-    position: number
-}
-
-export interface Instruction {
-    direction: "L" | "R",
-    distance: number
-}
+import { State, Instruction} from "./types"
 
 function applyInstruction(state: State, instruction: Instruction) {
     var currentPosition = state.position

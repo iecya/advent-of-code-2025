@@ -1,6 +1,7 @@
 // test/day01.test.ts
 import { describe, it, expect } from "vitest";
-import { retrieveSafePassword, Instruction } from "../src/day01";
+import { retrieveSafePassword } from "../src/day01";
+import { Instruction } from "../src/types";
 
 describe("Day 1 - Part 1", () => {
   it("works on a simple example", () => {
