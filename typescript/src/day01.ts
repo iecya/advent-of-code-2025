@@ -5,6 +5,7 @@ interface State {
 
 export interface Instruction {
     direction: "L" | "R",
+    distance: number
 }
 
 class InvalidDialPosition extends Error {
@@ -17,12 +18,13 @@ class InvalidDialPosition extends Error {
 function applyInstruction(state: State, instruction: Instruction) {
     var currentPosition = state.position
     var currentTimesAtZero = state.timesAtZero
+    let distance = instruction.distance % 100
 
     switch(instruction.direction) {
-        case "L": currentPosition--;
+        case "L": currentPosition -= distance;
         break;
 
-        case "R": currentPosition++;
+        case "R": currentPosition += distance;
         break;
     }
 
