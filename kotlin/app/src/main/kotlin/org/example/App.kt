@@ -6,7 +6,7 @@ package org.example
 enum class DialDirection { L, R }
 
 class App {
-    private var position: Int = 0;
+    private var position: Int = 50
     private var zeroPositionCount: Int = 0
 
     fun retrievePassword(instructions: List<String>): Int {

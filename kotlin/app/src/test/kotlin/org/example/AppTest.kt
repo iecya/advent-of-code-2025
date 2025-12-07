@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertEquals
 
 class AppTest {
-    private val instructions = listOf<String>("L1", "R1")
+    private val instructions = listOf<String>("L51", "R1")
 
     @Test
     fun dialPassword() {
