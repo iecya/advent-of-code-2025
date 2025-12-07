@@ -3,15 +3,19 @@
  */
 package org.example
 
+enum class DialDirection { L, R }
+
 class App {
     private var position: Int = 0;
     private var zeroPositionCount: Int = 0
 
     fun retrievePassword(instructions: List<String>): Int {
         instructions.forEach {
-            when(it) {
-                "L" -> position--
-                "R" -> position++
+            val direction: DialDirection = DialDirection.valueOf(it.first().toString())
+
+            when(direction) {
+                DialDirection.L -> position--
+                DialDirection.R -> position++
             }
             if (position < 0 ) position += 100
             if (position > 99) position -= 100
