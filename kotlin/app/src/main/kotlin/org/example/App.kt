@@ -12,10 +12,11 @@ class App {
     fun retrievePassword(instructions: List<String>): Int {
         instructions.forEach {
             val direction: DialDirection = DialDirection.valueOf(it.first().toString())
+            val distance: Int = it.drop(1).toInt()
 
             when(direction) {
-                DialDirection.L -> position--
-                DialDirection.R -> position++
+                DialDirection.L -> position -= distance
+                DialDirection.R -> position += distance
             }
             if (position < 0 ) position += 100
             if (position > 99) position -= 100
