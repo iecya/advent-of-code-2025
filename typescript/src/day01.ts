@@ -1,9 +1,32 @@
 interface State {
-    timesAtZero: number
+    timesAtZero: number,
+    position: number
 }
 
-export function retrieveSafePassword(input: string): number {
-    let state: State = { timesAtZero: 0 }
+export interface Instruction {
+    direction: "L" | "R"
+}
 
-    return state.timesAtZero;
+function applyInstruction(state: State, instruction: Instruction) {
+    var currentPosition = state.position
+    var currentTimesAtZero = state.timesAtZero
+
+    switch(instruction.direction) {
+        case "L": currentPosition--;
+        break;
+
+        case "R": currentPosition++;
+        break;
+    }
+
+    if (currentPosition === 0) currentTimesAtZero++
+
+    return { timesAtZero: currentTimesAtZero, position: currentPosition }
+}
+
+export function retrieveSafePassword(input: Array<Instruction>): number {
+    let state: State = { timesAtZero: 0, position: 0 }
+    let finalState: State = input.reduce((state, instr) => applyInstruction(state, instr), state)
+
+    return finalState.timesAtZero
 }
