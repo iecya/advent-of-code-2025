@@ -12,7 +12,7 @@ class App {
     fun retrievePassword(instructions: List<String>): Int {
         instructions.forEach {
             val direction: DialDirection = DialDirection.valueOf(it.first().toString())
-            val distance: Int = it.drop(1).toInt()
+            val distance: Int = it.drop(1).toInt() % 100
 
             when(direction) {
                 DialDirection.L -> position -= distance

@@ -18,12 +18,13 @@ class AppTest {
         "L1",
         "L99",
         "R14",
-        "L8"
+        "L8",
+        "L306"
     )
 
     @Test
     fun dialPassword() {
         val classUnderTest = App()
-        assertEquals(3, classUnderTest.retrievePassword(instructions), "Password should be 1")
+        assertEquals(4, classUnderTest.retrievePassword(instructions), "Password should be 1")
     }
 }
