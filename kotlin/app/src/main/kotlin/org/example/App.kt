@@ -4,10 +4,12 @@
 package org.example
 
 class App {
-    val retrievePassword: Int
-        get() {
-            return 0
-        }
+
+    private var zeroPositionCount: Int = 0
+
+    fun retrievePassword(instructions: List<String>): Int {
+        return zeroPositionCount
+    }
 }
 
 fun main() {
