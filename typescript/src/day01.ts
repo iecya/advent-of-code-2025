@@ -1,4 +1,9 @@
-export function challenge1(input: string): number {
-  // TODO: port your Kotlin logic here
-  return 1;
+interface State {
+    timesAtZero: number
+}
+
+export function retrieveSafePassword(input: string): number {
+    let state: State = { timesAtZero: 0 }
+
+    return state.timesAtZero;
 }
