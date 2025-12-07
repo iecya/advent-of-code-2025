@@ -4,10 +4,17 @@
 package org.example
 
 class App {
-
+    private var position: Int = 0;
     private var zeroPositionCount: Int = 0
 
     fun retrievePassword(instructions: List<String>): Int {
+        instructions.forEach {
+            when(it) {
+                "L" -> position--
+                "R" -> position++
+            }
+            if (position == 0) zeroPositionCount++
+        }
         return zeroPositionCount
     }
 }
