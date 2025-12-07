@@ -13,6 +13,9 @@ class App {
                 "L" -> position--
                 "R" -> position++
             }
+            if (position < 0 ) position += 100
+            if (position > 99) position -= 100
+
             if (position == 0) zeroPositionCount++
         }
         return zeroPositionCount
