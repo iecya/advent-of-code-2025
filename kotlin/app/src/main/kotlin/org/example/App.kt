@@ -28,5 +28,10 @@ class App {
 }
 
 fun main() {
-    println(App().retrievePassword)
+    val parser = InputParser()
+    val dialPasswordInstructions: List<String> = parser.parseInput("inputs/day-1-1.txt")
+
+    val app = App()
+
+    println("Day 1 - Dial Password: ${app.retrievePassword(dialPasswordInstructions)}")
 }
