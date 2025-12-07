@@ -18,6 +18,7 @@ class App {
                 DialDirection.L -> position -= distance
                 DialDirection.R -> position += distance
             }
+
             if (position < 0 ) position += 100
             if (position > 99) position -= 100
 

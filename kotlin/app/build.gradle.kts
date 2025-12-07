@@ -54,5 +54,7 @@ tasks.named<Test>("test") {
         exceptionFormat = TestExceptionFormat.FULL
         showCauses = false
         showStackTraces = true
+
+        showStandardStreams = true
     }
 }
