@@ -30,7 +30,7 @@ function applyInstruction(state: State, instruction: Instruction) {
 }
 
 export function retrieveSafePassword(input: Array<Instruction>): number {
-    let state: State = { timesAtZero: 0, position: 0 }
+    let state: State = { timesAtZero: 0, position: 50 }
     let finalState: State = input.reduce((state, instr) => applyInstruction(state, instr), state)
 
     return finalState.timesAtZero
